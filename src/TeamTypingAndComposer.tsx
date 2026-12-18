@@ -39,7 +39,7 @@ export const TeamTypingAndComposer: React.FC<TypingAndComposerProps> = ({
     agentMembers[0];
 
   return (
-    <div style={{ borderTop: '1px solid var(--ostro-border, #313341)', backgroundColor: 'rgba(22, 23, 29, 0.9)' }}>
+    <div style={{ borderTop: '1px solid var(--ostro-border, #313341)', backgroundColor: 'var(--ostro-elevated, rgba(22, 23, 29, 0.9))' }}>
       {typingMembers.length > 0 && (
         <div
           aria-live="polite"
@@ -48,8 +48,8 @@ export const TeamTypingAndComposer: React.FC<TypingAndComposerProps> = ({
             alignItems: 'center',
             gap: 8,
             padding: '6px 14px',
-            backgroundColor: 'rgba(99, 102, 241, 0.09)',
-            borderBottom: '1px solid rgba(99, 102, 241, 0.2)',
+            backgroundColor: 'var(--ostro-hover-bg, rgba(99, 102, 241, 0.09))',
+            borderBottom: '1px solid var(--ostro-border, rgba(99, 102, 241, 0.2))',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center' }}>
@@ -68,7 +68,7 @@ export const TeamTypingAndComposer: React.FC<TypingAndComposerProps> = ({
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  border: '1.5px solid #1e1f24',
+                  border: '1.5px solid var(--ostro-surface, #1e1f24)',
                 }}
               >
                 {initialsOf(t.humanName)}
@@ -76,11 +76,11 @@ export const TeamTypingAndComposer: React.FC<TypingAndComposerProps> = ({
             ))}
           </div>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>
-            <span style={{ width: 5, height: 5, borderRadius: '50%', backgroundColor: '#a5b4fc', opacity: 0.95 }} />
-            <span style={{ width: 5, height: 5, borderRadius: '50%', backgroundColor: '#818cf8', opacity: 0.7 }} />
-            <span style={{ width: 5, height: 5, borderRadius: '50%', backgroundColor: '#6366f1', opacity: 0.45 }} />
+            <span style={{ width: 5, height: 5, borderRadius: '50%', backgroundColor: 'var(--ostro-accent, #a5b4fc)', opacity: 0.95 }} />
+            <span style={{ width: 5, height: 5, borderRadius: '50%', backgroundColor: 'var(--ostro-accent, #818cf8)', opacity: 0.7 }} />
+            <span style={{ width: 5, height: 5, borderRadius: '50%', backgroundColor: 'var(--ostro-accent, #6366f1)', opacity: 0.45 }} />
           </span>
-          <span style={{ fontSize: 11, fontWeight: 500, color: '#c7d2fe', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <span style={{ fontSize: 11, fontWeight: 500, color: 'var(--ostro-text, #c7d2fe)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {formatTypingSentence(typingMembers)}
           </span>
         </div>
@@ -111,9 +111,9 @@ export const TeamTypingAndComposer: React.FC<TypingAndComposerProps> = ({
                 fontWeight: 600,
                 padding: '2px 7px',
                 borderRadius: 999,
-                border: '1px solid #313444',
-                backgroundColor: '#232530',
-                color: '#cbd5e1',
+                border: '1px solid var(--ostro-border, #313444)',
+                backgroundColor: 'var(--ostro-surface, #232530)',
+                color: 'var(--ostro-text, #cbd5e1)',
                 cursor: 'pointer',
                 whiteSpace: 'nowrap',
               }}
@@ -147,9 +147,9 @@ export const TeamTypingAndComposer: React.FC<TypingAndComposerProps> = ({
             flex: 1,
             height: 33,
             borderRadius: 9,
-            border: '1px solid #343746',
-            backgroundColor: '#232530',
-            color: '#f8fafc',
+            border: '1px solid var(--ostro-border, #343746)',
+            backgroundColor: 'var(--ostro-input-bg, #232530)',
+            color: 'var(--ostro-text, #f8fafc)',
             padding: '0 11px',
             fontSize: 12,
             outline: 'none',
@@ -165,8 +165,8 @@ export const TeamTypingAndComposer: React.FC<TypingAndComposerProps> = ({
             height: 33,
             borderRadius: 9,
             border: 'none',
-            backgroundColor: !draft.trim() || sending ? '#2d2f3b' : '#6366f1',
-            color: !draft.trim() || sending ? '#64748b' : '#ffffff',
+            backgroundColor: !draft.trim() || sending ? 'var(--ostro-border, #2d2f3b)' : 'var(--ostro-accent, #6366f1)',
+            color: !draft.trim() || sending ? 'var(--ostro-muted, #64748b)' : 'var(--ostro-accent-text, #ffffff)',
             cursor: !draft.trim() || sending ? 'not-allowed' : 'pointer',
             display: 'flex',
             alignItems: 'center',

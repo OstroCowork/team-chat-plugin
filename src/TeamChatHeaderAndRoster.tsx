@@ -40,7 +40,7 @@ export const TeamChatHeaderAndRoster: React.FC<HeaderProps> = ({
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: '11px 14px',
-          background: 'linear-gradient(180deg, rgba(99,102,241,0.12) 0%, rgba(30,31,36,0) 100%)',
+          background: 'linear-gradient(180deg, rgba(99,102,241,0.10) 0%, transparent 100%)',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
@@ -49,12 +49,12 @@ export const TeamChatHeaderAndRoster: React.FC<HeaderProps> = ({
               width: 32,
               height: 32,
               borderRadius: 9,
-              backgroundColor: 'rgba(99, 102, 241, 0.2)',
-              border: '1px solid rgba(129, 140, 248, 0.45)',
+              backgroundColor: 'var(--ostro-elevated, rgba(99, 102, 241, 0.2))',
+              border: '1px solid var(--ostro-accent, rgba(129, 140, 248, 0.45))',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#a5b4fc',
+              color: 'var(--ostro-accent, #a5b4fc)',
               flexShrink: 0,
             }}
           >
@@ -62,7 +62,7 @@ export const TeamChatHeaderAndRoster: React.FC<HeaderProps> = ({
           </div>
           <div style={{ minWidth: 0 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <span style={{ fontSize: 13, fontWeight: 600, color: '#f8fafc', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--ostro-text, #f8fafc)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 {titleLabel}
               </span>
             </div>
@@ -77,14 +77,14 @@ export const TeamChatHeaderAndRoster: React.FC<HeaderProps> = ({
                   fontWeight: 600,
                   padding: '1px 6px',
                   borderRadius: 999,
-                  backgroundColor: snapshot.locked ? 'rgba(245, 158, 11, 0.14)' : 'rgba(56, 189, 248, 0.14)',
-                  color: snapshot.locked ? '#fcd34d' : '#7dd3fc',
-                  border: snapshot.locked ? '1px solid rgba(245, 158, 11, 0.32)' : '1px solid rgba(56, 189, 248, 0.3)',
+                  backgroundColor: 'var(--ostro-elevated, rgba(245, 158, 11, 0.14))',
+                  color: 'var(--ostro-accent, #7dd3fc)',
+                  border: '1px solid var(--ostro-border, rgba(56, 189, 248, 0.3))',
                 }}
               >
                 {snapshot.locked ? '🔒' : '●'} {snapshot.orchestratorId || 'direct'}
               </span>
-              <span style={{ fontSize: 10.5, color: '#94a3b8' }}>
+              <span style={{ fontSize: 10.5, color: 'var(--ostro-muted, #94a3b8)' }}>
                 {snapshot.members.length} members
               </span>
             </div>
@@ -104,9 +104,9 @@ export const TeamChatHeaderAndRoster: React.FC<HeaderProps> = ({
               height: 28,
               padding: '0 9px',
               borderRadius: 8,
-              border: rosterOpen ? '1px solid rgba(129, 140, 248, 0.65)' : '1px solid #343644',
-              backgroundColor: rosterOpen ? 'rgba(99, 102, 241, 0.22)' : '#262730',
-              color: rosterOpen ? '#c7d2fe' : '#cbd5e1',
+              border: rosterOpen ? '1px solid var(--ostro-accent, rgba(129, 140, 248, 0.65))' : '1px solid var(--ostro-border, #343644)',
+              backgroundColor: 'var(--ostro-elevated, #262730)',
+              color: rosterOpen ? 'var(--ostro-accent, #c7d2fe)' : 'var(--ostro-text, #cbd5e1)',
               fontSize: 11,
               fontWeight: 600,
               cursor: 'pointer',
@@ -126,7 +126,7 @@ export const TeamChatHeaderAndRoster: React.FC<HeaderProps> = ({
               borderRadius: 7,
               border: '1px solid transparent',
               backgroundColor: 'transparent',
-              color: '#94a3b8',
+              color: 'var(--ostro-muted, #94a3b8)',
               cursor: 'pointer',
               fontSize: 14,
               lineHeight: 1,
@@ -143,11 +143,11 @@ export const TeamChatHeaderAndRoster: React.FC<HeaderProps> = ({
             maxHeight: 175,
             overflowY: 'auto',
             padding: '8px 12px',
-            backgroundColor: 'rgba(18, 19, 24, 0.72)',
-            borderTop: '1px solid #2b2d39',
+            backgroundColor: 'var(--ostro-bg, rgba(18, 19, 24, 0.72))',
+            borderTop: '1px solid var(--ostro-border, #2b2d39)',
           }}
         >
-          <div style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: '#94a3b8', marginBottom: 6 }}>
+          <div style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--ostro-muted, #94a3b8)', marginBottom: 6 }}>
             Session Team Roster (Click teammate to @mention)
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
@@ -166,8 +166,8 @@ export const TeamChatHeaderAndRoster: React.FC<HeaderProps> = ({
                     gap: 8,
                     padding: '5px 8px',
                     borderRadius: 8,
-                    border: '1px solid #2a2c37',
-                    backgroundColor: '#20222a',
+                    border: '1px solid var(--ostro-border, #2a2c37)',
+                    backgroundColor: 'var(--ostro-surface, #20222a)',
                     cursor: m.kind === 'agent' ? 'pointer' : 'default',
                     textAlign: 'left',
                   }}
@@ -199,21 +199,21 @@ export const TeamChatHeaderAndRoster: React.FC<HeaderProps> = ({
                           height: 8,
                           borderRadius: '50%',
                           backgroundColor: isTyping ? '#f59e0b' : '#10b981',
-                          border: '1.5px solid #1e1f24',
+                          border: '1.5px solid var(--ostro-surface, #1e1f24)',
                         }}
                       />
                     </span>
                     <div style={{ minWidth: 0 }}>
-                      <div style={{ fontSize: 11.5, fontWeight: 600, color: '#f1f5f9' }}>
+                      <div style={{ fontSize: 11.5, fontWeight: 600, color: 'var(--ostro-text, #f1f5f9)' }}>
                         {m.humanName}
                         {m.kind === 'user' ? ' (You)' : ''}
                       </div>
-                      <div style={{ fontSize: 10, color: '#94a3b8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      <div style={{ fontSize: 10, color: 'var(--ostro-muted, #94a3b8)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         {m.role || m.stageName || 'Team Member'}
                       </div>
                     </div>
                   </div>
-                  <span style={{ fontSize: 10, fontWeight: 600, color: isTyping ? '#fbbf24' : '#818cf8', flexShrink: 0 }}>
+                  <span style={{ fontSize: 10, fontWeight: 600, color: isTyping ? '#d97706' : 'var(--ostro-accent, #818cf8)', flexShrink: 0 }}>
                     {isTyping ? 'typing...' : m.kind === 'agent' ? `@${m.humanName}` : 'online'}
                   </span>
                 </button>

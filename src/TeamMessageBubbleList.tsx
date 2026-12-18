@@ -13,8 +13,8 @@ function renderHighlightedMentions(text: string): React.ReactNode {
       <span
         key={idx}
         style={{
-          color: '#a5b4fc',
-          backgroundColor: 'rgba(99, 102, 241, 0.18)',
+          color: 'var(--ostro-accent, #a5b4fc)',
+          backgroundColor: 'rgba(99, 102, 241, 0.14)',
           padding: '0 4px',
           borderRadius: 4,
           fontWeight: 600,
@@ -51,10 +51,10 @@ export const TeamMessageBubbleList: React.FC<MessageListProps> = ({ messages, on
           justifyContent: 'center',
           padding: 24,
           textAlign: 'center',
-          color: '#94a3b8',
+          color: 'var(--ostro-muted, #94a3b8)',
         }}
       >
-        <div style={{ fontSize: 12.5, fontWeight: 600, color: '#e2e8f0', marginBottom: 4 }}>
+        <div style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--ostro-text, #e2e8f0)', marginBottom: 4 }}>
           Session Team Channel Ready
         </div>
         <div style={{ fontSize: 11, maxWidth: 320, lineHeight: 1.45 }}>
@@ -125,13 +125,14 @@ export const TeamMessageBubbleList: React.FC<MessageListProps> = ({ messages, on
                   flexWrap: 'wrap',
                 }}
               >
-                <span style={{ fontSize: 11.5, fontWeight: 600, color: '#f1f5f9' }}>{msg.senderName}</span>
+                <span style={{ fontSize: 11.5, fontWeight: 600, color: 'var(--ostro-text, #f1f5f9)' }}>{msg.senderName}</span>
                 {msg.senderRole && !isUser && (
                   <span
                     style={{
                       fontSize: 9.5,
-                      color: '#94a3b8',
-                      backgroundColor: '#272935',
+                      color: 'var(--ostro-muted, #94a3b8)',
+                      backgroundColor: 'var(--ostro-elevated, #272935)',
+                      border: '1px solid var(--ostro-border, transparent)',
                       padding: '1px 5px',
                       borderRadius: 4,
                     }}
@@ -139,16 +140,16 @@ export const TeamMessageBubbleList: React.FC<MessageListProps> = ({ messages, on
                     {msg.senderRole}
                   </span>
                 )}
-                <span style={{ fontSize: 9.5, color: '#64748b' }}>{formatTime(msg.createdAt)}</span>
+                <span style={{ fontSize: 9.5, color: 'var(--ostro-muted, #64748b)' }}>{formatTime(msg.createdAt)}</span>
               </div>
 
               <div
                 style={{
                   padding: '8px 11px',
                   borderRadius: isUser ? '12px 3px 12px 12px' : '3px 12px 12px 12px',
-                  backgroundColor: isUser ? 'rgba(14, 165, 233, 0.18)' : '#262833',
-                  border: isUser ? '1px solid rgba(56, 189, 248, 0.35)' : '1px solid #323544',
-                  color: '#e2e8f0',
+                  backgroundColor: isUser ? 'var(--ostro-hover-bg, rgba(14, 165, 233, 0.18))' : 'var(--ostro-elevated, #262833)',
+                  border: isUser ? '1px solid var(--ostro-accent, rgba(56, 189, 248, 0.35))' : '1px solid var(--ostro-border, #323544)',
+                  color: 'var(--ostro-text, #e2e8f0)',
                   fontSize: 12,
                   lineHeight: 1.45,
                   wordBreak: 'break-word',
@@ -167,9 +168,9 @@ export const TeamMessageBubbleList: React.FC<MessageListProps> = ({ messages, on
                         gap: 4,
                         fontSize: 10.5,
                         fontWeight: 600,
-                        color: '#7dd3fc',
-                        backgroundColor: 'rgba(14, 165, 233, 0.1)',
-                        border: '1px solid rgba(56, 189, 248, 0.25)',
+                        color: 'var(--ostro-accent, #7dd3fc)',
+                        backgroundColor: 'var(--ostro-surface, rgba(14, 165, 233, 0.1))',
+                        border: '1px solid var(--ostro-border, rgba(56, 189, 248, 0.25))',
                         borderRadius: 6,
                         padding: '2px 7px',
                         cursor: 'pointer',
@@ -183,9 +184,9 @@ export const TeamMessageBubbleList: React.FC<MessageListProps> = ({ messages, on
                           marginTop: 7,
                           padding: '8px 9px',
                           borderRadius: 8,
-                          backgroundColor: '#16171d',
-                          border: '1px solid #2c2f3d',
-                          color: '#cbd5e1',
+                          backgroundColor: 'var(--ostro-code-bg, #16171d)',
+                          border: '1px solid var(--ostro-border, #2c2f3d)',
+                          color: 'var(--ostro-code-text, #cbd5e1)',
                           fontSize: 10.5,
                           lineHeight: 1.45,
                           maxHeight: 220,
@@ -209,24 +210,24 @@ export const TeamMessageBubbleList: React.FC<MessageListProps> = ({ messages, on
                         style={{
                           padding: '8px 10px',
                           borderRadius: 8,
-                          backgroundColor: '#1b1d25',
-                          border: '1px solid #373a4b',
+                          backgroundColor: 'var(--ostro-surface, #1b1d25)',
+                          border: '1px solid var(--ostro-border, #373a4b)',
                         }}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
-                          <span style={{ fontSize: 11, fontWeight: 700, color: '#f8fafc' }}>{card.title}</span>
+                          <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--ostro-text, #f8fafc)' }}>{card.title}</span>
                           {card.badge && (
-                            <span style={{ fontSize: 9.5, fontWeight: 600, color: '#a5b4fc', backgroundColor: 'rgba(99,102,241,0.18)', padding: '1px 6px', borderRadius: 999 }}>
+                            <span style={{ fontSize: 9.5, fontWeight: 600, color: 'var(--ostro-accent, #a5b4fc)', backgroundColor: 'var(--ostro-elevated, rgba(99,102,241,0.18))', padding: '1px 6px', borderRadius: 999 }}>
                               {card.badge}
                             </span>
                           )}
                         </div>
-                        {card.subtitle && <div style={{ fontSize: 10.5, color: '#94a3b8', marginTop: 2 }}>{card.subtitle}</div>}
+                        {card.subtitle && <div style={{ fontSize: 10.5, color: 'var(--ostro-muted, #94a3b8)', marginTop: 2 }}>{card.subtitle}</div>}
                         {card.fields && card.fields.length > 0 && (
                           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 5 }}>
                             {card.fields.map((f, i) => (
-                              <span key={i} style={{ fontSize: 10, color: '#cbd5e1' }}>
-                                <strong style={{ color: '#94a3b8' }}>{f.label}:</strong> {f.value}
+                              <span key={i} style={{ fontSize: 10, color: 'var(--ostro-text, #cbd5e1)' }}>
+                                <strong style={{ color: 'var(--ostro-muted, #94a3b8)' }}>{f.label}:</strong> {f.value}
                               </span>
                             ))}
                           </div>
@@ -243,9 +244,9 @@ export const TeamMessageBubbleList: React.FC<MessageListProps> = ({ messages, on
                                   fontWeight: 600,
                                   padding: '3px 8px',
                                   borderRadius: 6,
-                                  border: '1px solid rgba(129,140,248,0.4)',
-                                  backgroundColor: 'rgba(99,102,241,0.18)',
-                                  color: '#e0e7ff',
+                                  border: '1px solid var(--ostro-accent, rgba(129,140,248,0.4))',
+                                  backgroundColor: 'var(--ostro-elevated, rgba(99,102,241,0.18))',
+                                  color: 'var(--ostro-text, #e0e7ff)',
                                   cursor: 'pointer',
                                 }}
                               >

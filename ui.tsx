@@ -213,9 +213,10 @@ export default function TeamSessionGroupTrayPill() {
             width: 440,
             backgroundColor: 'var(--ostro-surface, #1e1f26)',
             borderColor: 'var(--ostro-border, #343644)',
+            color: 'var(--ostro-text, #e2e8f0)',
             overflow: 'hidden',
           }}
-          className="absolute right-0 top-9 z-50 rounded-2xl border text-xs text-slate-200 shadow-2xl"
+          className="absolute right-0 top-9 z-50 rounded-2xl border text-xs shadow-2xl"
         >
           <TeamChatHeaderAndRoster
             snapshot={snapshot}
