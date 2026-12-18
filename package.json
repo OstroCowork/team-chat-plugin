@@ -1,0 +1,85 @@
+{
+  "name": "team-chat-plugin",
+  "displayName": "MS Teams Session Group Chat",
+  "version": "1.0.0",
+  "type": "plugins",
+  "category": "collaboration",
+  "publisherTier": "official_default",
+  "removable": true,
+  "audience": "agent_callable",
+  "trustStatus": "verified_official",
+  "description": "Microsoft Teams-style per-session group chat in the topbar tray: 1 session = 1 locked orchestrator team group, chronological messages, live 'who is typing...' indicators, member roster, bidirectional user + agent chat, dual shortSummary + longObservation views, and extensible pipeline cards.",
+  "main": "extension.js",
+  "ui": "ui.js",
+  "migrations": "migrations/",
+  "dependencies": {
+    "plugins": [
+      "team-message-formatter-plugin"
+    ]
+  },
+  "contributes": {
+    "tray": true,
+    "trayCapable": true,
+    "rightSection": false,
+    "pipelines": [
+      "team.message.exchange",
+      "context.assemble"
+    ],
+    "commands": [
+      "team-chat.getSessionGroup",
+      "team-chat.ensureSession",
+      "team-chat.sendUserMessage",
+      "team-chat.postAgentMessage",
+      "team-chat.setTyping"
+    ]
+  },
+  "settingsSchema": {
+    "autoReplyInPopup": {
+      "type": "boolean",
+      "label": "Live Teammate Replies in Popup",
+      "description": "Allow orchestrator teammates to read and reply directly when messaged inside the Team Chat tray popup.",
+      "default": true,
+      "scope": "global"
+    },
+    "injectTeamContextIntoLoop": {
+      "type": "boolean",
+      "label": "Hydrate Team Chat into Agent Runs",
+      "description": "Share recent session group chat coordination notes with agents during active orchestration stages.",
+      "default": true,
+      "scope": "global"
+    },
+    "maxContextMessages": {
+      "type": "number",
+      "label": "Team Context Window Messages",
+      "default": 12,
+      "min": 3,
+      "max": 40,
+      "scope": "global"
+    }
+  },
+  "schemaVersion": "1.0",
+  "permissions": [
+    "db.plugin_table",
+    "llm.pipeline",
+    "ui.topbar",
+    "agent.tools"
+  ],
+  "publisher": {
+    "id": "ostro-official",
+    "name": "OstroCowork Official"
+  },
+  "author": "Amar Kumar Singh <amar@ostrojs.com> (https://github.com/OstroCowork)",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/OstroCowork/team-chat-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/OstroCowork/team-chat-plugin/issues"
+  },
+  "repository": {
+    "type": "git",
+    "provider": "github",
+    "url": "https://github.com/OstroCowork/team-chat-plugin.git",
+    "directory": "",
+    "branch": "main",
+    "browseUrl": "https://github.com/OstroCowork/team-chat-plugin"
+  }
+}
