@@ -1,5 +1,7 @@
 'use strict';
 
+const { TeamGroupStore } = require('./TeamGroupStore.js');
+
 /**
  * TeamLifecycleBridge - Connects live OstroCowork orchestration & direct-chat events
  * to the session's MS Teams group chat (automatic group creation, live typing indicators,
@@ -45,6 +47,16 @@ class TeamLifecycleBridge {
       this.store.clearAllTyping(convId);
       void this.broadcastUpdate(convId);
     });
+
+    events.on('conversation.deleted', (payload) => {
+      const convId = String((payload && payload.conversationId) || '').trim();
+      if (convId) this.store.clearConversationMemory(convId);
+    });
+
+    events.on('project.deleted', (payload) => {
+      const list = Array.isArray(payload && payload.conversationIds) ? payload.conversationIds : [];
+      for (const cid of list) this.store.clearConversationMemory(String(cid || '').trim());
+    });
   }
 
   async onDirectChatStarted(payload) {
@@ -61,7 +73,7 @@ class TeamLifecycleBridge {
 
     const userText = String(payload.userContent || '').trim();
     if (userText) {
-      const firstAgent = snap.members.find((m) => m.kind === 'agent');
+      const defaultLead = TeamGroupStore.pickLeadAgent(snap.members);
       await this.dispatchTeamExchange({
         conversationId: convId,
         messageId: payload.messageId,
@@ -75,8 +87,8 @@ class TeamLifecycleBridge {
           avatarColor: '#0ea5e9',
           kind: 'user',
         },
-        recipient: firstAgent
-          ? { id: firstAgent.agentId, name: firstAgent.displayName, humanName: firstAgent.humanName, kind: 'agent' }
+        recipient: defaultLead
+          ? { id: defaultLead.agentId, name: defaultLead.displayName, humanName: defaultLead.humanName, kind: 'agent' }
           : 'team',
         rawContent: userText,
         source: 'main.chat.user',

@@ -309,8 +309,8 @@ class TeamChatPlugin {
     for (const m of agents) {
       if (lower.includes(`@${m.humanName.toLowerCase()}`)) return m;
     }
-    const lead = agents.find((m) => /lead|architect|analyst|main/i.test(`${m.role} ${m.agentId}`));
-    return lead || agents[0];
+    // No @mention needed: automatically route to the Team Lead (falling back to Architect / Main)
+    return TeamGroupStore.pickLeadAgent(agents);
   }
 
   async broadcastSnapshot(convId) {

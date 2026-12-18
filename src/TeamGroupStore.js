@@ -298,6 +298,23 @@ class TeamGroupStore {
     return [];
   }
 
+  clearConversationMemory(convId) {
+    if (!convId) return;
+    this.typingByConv.delete(convId);
+    this.seqByConv.delete(convId);
+  }
+
+  static pickLeadAgent(members) {
+    const agents = (members || []).filter((m) => m && m.kind === 'agent');
+    if (agents.length === 0) return null;
+    return (
+      agents.find((m) => /^team[-_]?lead/i.test(String(m.agentId || '')) || /\bteam\s*lead\b|engineering.*lead|tech.*lead/i.test(String(m.role || ''))) ||
+      agents.find((m) => /architect/i.test(`${m.role || ''} ${m.agentId || ''}`)) ||
+      agents.find((m) => /\bmain\b/i.test(`${m.role || ''} ${m.agentId || ''}`)) ||
+      agents[0]
+    );
+  }
+
   getTypingMembers(convId) {
     const map = this.typingByConv.get(convId);
     if (!map) return [];

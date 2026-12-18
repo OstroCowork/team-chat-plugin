@@ -33,6 +33,10 @@ export const TeamTypingAndComposer: React.FC<TypingAndComposerProps> = ({
   inputRef,
 }) => {
   const agentMembers = members.filter((m) => m.kind === 'agent');
+  const autoLead =
+    agentMembers.find((m) => /^team[-_]?lead/i.test(m.agentId) || /\bteam\s*lead\b|engineering.*lead/i.test(m.role)) ||
+    agentMembers.find((m) => /architect/i.test(m.role)) ||
+    agentMembers[0];
 
   return (
     <div style={{ borderTop: '1px solid var(--ostro-border, #313341)', backgroundColor: 'rgba(22, 23, 29, 0.9)' }}>
@@ -138,7 +142,7 @@ export const TeamTypingAndComposer: React.FC<TypingAndComposerProps> = ({
           type="text"
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
-          placeholder="Message session team or @teammate..."
+          placeholder={autoLead ? `Message ${autoLead.humanName} (Team Lead) automatically, or @teammate...` : 'Message session team...'}
           style={{
             flex: 1,
             height: 33,
